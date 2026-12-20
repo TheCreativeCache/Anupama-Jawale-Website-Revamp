@@ -1,0 +1,58 @@
+/* The CV. It is hidden on screen and only appears in the print window (Download CV).
+   Colours come from css/theme.css. Everything is scoped to #cv-sheet so it never affects the website. */
+
+#cv-sheet { display: none; }
+
+@page { size: A4; margin: 12mm 0 14mm; }
+@page :first { margin-top: 0; }
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Printing the website itself: keep side margins now that the page margin is 0 */
+  body:not(.printing-cv) { padding-inline: 12mm; }
+
+  /* While making the CV, show only the CV */
+  body.printing-cv > *:not(#cv-sheet) { display: none !important; }
+  body.printing-cv { background: #fff; padding: 0; margin: 0; }
+  body.printing-cv #cv-sheet { display: block; }
+
+  #cv-sheet { color: var(--ink); background: #fff; font-family: var(--sans); font-size: 10pt; line-height: 1.5; }
+  #cv-sheet * { box-sizing: border-box; }
+  #cv-sheet a { color: inherit; text-decoration: none; }
+
+  #cv-sheet .cv-head {
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end;
+    padding: 14mm 14mm 9mm; background: var(--nav-bg); color: var(--nav-ink); border-bottom: 5px solid var(--accent);
+  }
+  #cv-sheet .cv-head h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 28pt; line-height: 1.1; color: var(--nav-ink); }
+  #cv-sheet .cv-title { margin: 6px 0 0; font-size: 12pt; font-weight: 500; }
+  #cv-sheet .cv-org { margin: 2px 0 0; font-size: 9.5pt; color: color-mix(in srgb, var(--nav-ink) 80%, transparent); }
+  #cv-sheet .cv-org a { color: var(--nav-ink); text-decoration: underline; }
+  #cv-sheet .cv-contact { margin: 0; padding: 0; list-style: none; font-size: 8.8pt; }
+  #cv-sheet .cv-contact li { margin: 3px 0; white-space: nowrap; }
+  #cv-sheet .cv-contact .ic { width: 13px; height: 13px; margin-right: 7px; vertical-align: -2px; color: var(--nav-ink); fill: currentColor; }
+  #cv-sheet .cv-contact a { color: var(--nav-ink); }
+
+  #cv-sheet .cv-sec { padding: 0 14mm; margin-top: 7mm; }
+  #cv-sheet .cv-sec h2 {
+    margin: 0 0 8px; padding-bottom: 3px; font-family: var(--serif); font-size: 14pt; font-weight: 600;
+    color: var(--primary); border-bottom: 2px solid var(--accent); break-after: avoid;
+  }
+  #cv-sheet .cv-sec h3 { margin: 12px 0 4px; font-size: 9.5pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-dark); break-after: avoid; }
+  #cv-sheet .cv-sec p { margin: 0 0 6px; }
+  #cv-sheet .cv-sec a { color: var(--accent-dark); word-break: break-all; }
+  #cv-sheet .cv-list { margin: 0; padding: 0; list-style: none; }
+  #cv-sheet .cv-list li { position: relative; margin: 0 0 5px; padding-left: 14px; break-inside: avoid; }
+  #cv-sheet .cv-list li::before { content: ""; position: absolute; left: 2px; top: 0.55em; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+  #cv-sheet .cv-dated li { display: grid; grid-template-columns: 24mm 1fr; padding-left: 0; gap: 8px; }
+  #cv-sheet .cv-dated li::before { display: none; }
+  #cv-sheet .cv-dated .d { font-weight: 600; color: var(--primary); }
+  #cv-sheet .cv-note { font-size: 9.5pt; color: var(--muted); }
+  #cv-sheet .cv-note[hidden] { display: none; }
+
+  #cv-sheet .cv-pubs-list { margin: 0; padding-left: 22px; font-size: 9.3pt; line-height: 1.42; }
+  #cv-sheet .cv-pubs-list li { margin: 0 0 5px; padding-left: 2px; break-inside: avoid; }
+  #cv-sheet .cv-pubs-list .t { font-weight: 600; }
+  #cv-sheet .cv-foot { margin-top: 9mm; padding: 8px 14mm 10mm; font-size: 8.5pt; color: var(--muted); text-align: center; }
+}

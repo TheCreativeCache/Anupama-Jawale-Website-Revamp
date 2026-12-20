@@ -1,0 +1,44 @@
+/* ==========================================================================
+   THEME: every colour of the website lives in this one file.
+   To change the colour scheme, change the values below. Nothing else needs editing.
+   Current scheme: warm grey and mustard.
+   ========================================================================== */
+
+:root {
+  --primary: #4f474e;        /* headings, the name */
+  --primary-deep: #4f474e;
+  --accent: #f2b705;         /* card top borders, bullet dots (deeper mustard) */
+  --accent-dark: #4f474e;    /* links and small text on light backgrounds */
+  --accent-tint: #fff0c2;    /* light mustard background (small labels) */
+  --accent-light: #ffd54f;   /* mustard highlight */
+  --tint: #fffdf6;           /* top section and highlighted boxes */
+  --tint-2: #f1e3b0;         /* photo placeholder background */
+  --paper: #f5f2f0;          /* page background */
+  --ink: #2b262c;            /* body text */
+  --muted: #5f5860;          /* secondary text */
+  --line: #ddd5ce;           /* thin dividers */
+  --border-mid: #e6d28a;     /* soft borders */
+  --border-strong: #c9ab3f;  /* buttons and form fields */
+  --focus: #4f474e;          /* keyboard focus ring */
+
+  /* Navigation bar */
+  --nav-bg: #4f474e;
+  --nav-ink: #ffffff;        /* text on the navigation bar */
+  --nav-accent: #ffd54f;     /* current-page underline and hover */
+
+  /* Pop colours (small bright touches) */
+  --pop: #ffd54f;            /* button hover on the light sections */
+  --pop-ink: #2b262c;
+  --rule: #ffd54f;           /* line next to each section heading */
+  --edge-w: 5px;             /* thickness of the mustard lines on the nav bar and footer */
+  --nav-edge: #ffd54f;       /* line under the navigation bar */
+  --footer-edge: #ffd54f;    /* line above the footer */
+  --footer-btn: #ffd54f;     /* Download CV button */
+  --footer-btn-ink: #2b262c;
+
+  /* Footer (contact section) */
+  --footer-bg: #4f474e;
+  --footer-ink: #ffffff;     /* text on the footer */
+  --footer-hover: #ffd54f;   /* hover colour on the footer */
+  --footer-focus: #ffd54f;
+}
