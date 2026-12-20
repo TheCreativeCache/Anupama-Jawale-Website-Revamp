@@ -10,13 +10,15 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Anupama Jawale, PhD">
   <meta property="og:description" content="Associate Professor, Department of Information Technology, University of Mumbai. Data science, machine learning and sensor data research.">
-  <meta name="theme-color" content="#3f2250">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%233f2250'/%3E%3Cpath d='M6 36 Q16 12 24 34 T42 30 T58 24' fill='none' stroke='%232fb593' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#4f474e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%234f474e'/%3E%3Cpath d='M6 36 Q16 12 24 34 T42 30 T58 24' fill='none' stroke='%23ffd54f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cv.css">
 
   <script type="application/ld+json">
   {
@@ -83,7 +85,6 @@
           </ul>
         </div>
       </div>
-      <canvas id="signal" class="signal" aria-hidden="true"></canvas>
     </section>
 
     <!-- ============ About ============ -->
@@ -261,7 +262,7 @@
 
         <div data-tabs>
           <div class="tablist" role="tablist" aria-label="Teaching and lectures">
-            <button class="tab" role="tab" id="tab-talks" aria-controls="panel-talks" aria-selected="true">Invited talks <span class="count">6</span></button>
+            <button class="tab" role="tab" id="tab-talks" aria-controls="panel-talks" aria-selected="true">Invited talks <span class="count">7</span></button>
             <button class="tab" role="tab" id="tab-training" aria-controls="panel-training" aria-selected="false" tabindex="-1">Training and orientation <span class="count">3</span></button>
             <button class="tab" role="tab" id="tab-chair" aria-controls="panel-chair" aria-selected="false" tabindex="-1">Session chair <span class="count">2</span></button>
           </div>
@@ -269,6 +270,13 @@
           <div role="tabpanel" id="panel-talks" aria-labelledby="tab-talks">
             <h3 class="panel-title">Invited talks</h3>
             <ul class="rows">
+              <li class="row">
+                <div class="row-meta"><span class="row-role">Resource person</span></div>
+                <div class="row-body">
+                  <h4>Research Writing and Scholarly Publishing with AI</h4>
+                  <p>Faculty development programme at PTVA’s Sathaye College (Autonomous), with MSFDA.</p>
+                </div>
+              </li>
               <li class="row">
                 <div class="row-meta"><span class="row-role">Resource person</span></div>
                 <div class="row-body">
@@ -406,6 +414,9 @@
           <h2 class="footer-title" id="contact-title">Contact</h2>
           <p class="footer-name">Anupama Jawale, PhD</p>
           <p class="footer-role">Associate Professor, Department of Information Technology</p>
+          <div class="footer-actions">
+            <a class="btn btn--solid" href="index.html?download" data-cv-download><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download CV</a>
+          </div>
         </div>
 
         <div>
@@ -440,9 +451,36 @@
     </div>
   </footer>
 
+
+  <!-- ============ CV (hidden; built from this page when "Download CV" is pressed) ============
+       Everything in the CV is read from the sections above and from js/publications-data.js.
+       The only text kept here by hand is the Profile paragraph below. -->
+  <div id="cv-sheet" aria-hidden="true">
+    <header class="cv-head">
+      <div>
+        <h1 id="cv-name"></h1>
+        <p class="cv-title" id="cv-title"></p>
+        <p class="cv-org" id="cv-org"></p>
+      </div>
+      <ul class="cv-contact" id="cv-contact"></ul>
+    </header>
+    <section class="cv-sec">
+      <h2>Profile</h2>
+      <p>Associate Professor in the Department of Information Technology, University of Mumbai. PhD in Computer Science, SNDT Women’s University (2024), with a thesis on sensor data classification for road quality assessment. Work spans AI and data science, embedded systems and IoT, machine learning and real-time systems, and geo-ICT for rural development. Contributes to curriculum development, advises and mentors students, and regularly leads sessions on generative AI and research methods. Formerly Head of the Department of Information Technology and Coordinator of the B.Sc. IT programme at Narsee Monjee College of Commerce and Economics.</p>
+    </section>
+    <div id="cv-body"></div>
+    <section class="cv-sec cv-pubs">
+      <h2>Publications</h2>
+      <p class="cv-note" id="cv-note" hidden></p>
+      <div id="cv-pub-groups"></div>
+    </section>
+    <footer class="cv-foot">Curriculum Vitae &middot; <span id="cv-date"></span></footer>
+  </div>
+
   <script src="js/publications-data.js"></script>
   <script src="js/gallery-data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/gallery.js"></script>
+  <script src="js/cv.js"></script>
 </body>
 </html>

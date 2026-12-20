@@ -7,11 +7,15 @@ A plain HTML, CSS and JavaScript website. There is nothing to install or build, 
 ```
 index.html              Home page (about, research, education, roles, projects, teaching, contact)
 publications.html       Full publication list with search and filters
-css/style.css           All colours, fonts and layout
+css/theme.css           ALL colours of the website (change the scheme here)
+css/style.css           Fonts and layout
+js/cv.js                Builds the CV from the website text when "Download CV" is pressed
+css/cv.css              Design of the CV (only used in the print window)
+cv.html                 Old address, simply forwards to the CV
 js/publications-data.js Every publication, in one list (edit this to add papers)
 js/gallery-data.js      The list of gallery photos (captions go here)
 js/gallery.js           Cork board and the click-to-enlarge photo viewer
-js/main.js              Menu, teaching tabs, hero animation, small helpers
+js/main.js              Menu, teaching tabs, small helpers
 js/publications.js      Search and filter on the publications page
 images/Cover.jpg        The photo next to her name (see images/README.txt)
 images/gallery/         The 11 gallery photos (see images/gallery/README.txt)
@@ -66,7 +70,8 @@ You can edit files directly on GitHub: open a file, click the **pencil icon**, m
 | Add or change a publication | `js/publications-data.js` (copy an existing entry and change the text) |
 | Choose which papers appear under "Selected publications" on the home page | In `js/publications-data.js`, add or remove `featured: true` |
 | Text on the home page (about, roles, projects, lectures, contact) | `index.html` |
-| Colours | The `:root` block at the top of `css/style.css` |
+| Colours | `css/theme.css` (every colour is there) |
+| The CV | Nothing to edit. It is built from the website's own text (`index.html`) and `js/publications-data.js` each time "Download CV" is pressed, so changes appear in the next CV automatically. The one piece of CV text kept by hand is the short Profile paragraph, inside the hidden `cv-sheet` block near the bottom of `index.html`. |
 | Cover photo (next to her name) | Replace `images/Cover.jpg` with a new file of the same name |
 | Gallery photos | Replace or add files in `images/gallery/`. Descriptions, captions and extra photos: `js/gallery-data.js` |
 | Contact details (the purple footer) | The `<footer>` at the bottom of `index.html` and `publications.html` |
@@ -86,3 +91,7 @@ Her current site uses `anupamajawale.in`. GitHub Pages can serve a custom domain
 - Only the About section is written in the first person ("I am..."). She should read it once to confirm it says what she wants.
 - The two datasets: her old site lists them under "Copyright - Dataset Application", so the new site says "copyright application". Confirm whether they are only applied for or already registered.
 - Whether the "Selected publications" are the ones she wants to feature.
+
+## How the CV stays current (works on any web host, and from a folder)
+
+The CV is not a saved file. When someone presses **Download CV**, the page builds a CV from its own text and opens the browser's print window, where **Save as PDF** gives the PDF (or they can print it). It needs no server or setup, so it works the same on GitHub Pages, GoDaddy or any host, and even when `index.html` is opened by double-clicking it.
